@@ -23,7 +23,7 @@ The executable name for VSCP Works.
 Internet of Things, a term for connected **things**. 
 
 ## SECO 
-This abbrevation stands for **SE**nsor & **CO**ntrol. Some use **attenuator** for the same thing.
+This abbreviation stands for **SE**nsor & **CO**ntrol. Some use **attenuator** for the same thing.
 
 ## TCP/IP
 The Transmission Control Protocol and Internet Protocol

@@ -125,7 +125,7 @@ void calculateSetFilterMask( void );
 // The device URL (max 32 characters including null termination)
 const uint8_t vscp_deviceURL[] = "www.eurosource.se/paris_010.xml";
 
-volatile unsigned long measurement_clock; // Clock for measurments
+volatile unsigned long measurement_clock; // Clock for measurements
 volatile uint16_t sendTimer;  // Timer for CAN send
 
 uint8_t seconds;    // counter for seconds
@@ -488,15 +488,15 @@ void init_app_ram( void )
 
             relay_pulse_flags |= (1<<i); // Enable pulse output
             relay_pulse_timer[ i ] =
-                eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PULSE_TIME_MSB + i ) * 256 +
-                eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PULSE_TIME_LSB + i );
+                eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PULSE_TIME_MSB + 2*i ) * 256 +
+                eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PULSE_TIME_LSB + 2*i );
         }
 
         // Init. protection timers
-        if ( eeprom_read(VSCP_EEPROM_END + REG_RELAY5_CONTROL + i ) & RELAY_CONTROLBIT_PROTECTION) {
+        if ( eeprom_read(VSCP_EEPROM_END + REG_RELAY0_CONTROL + i ) & RELAY_CONTROLBIT_PROTECTION) {
             relay_protection_timer[ i ] =
-                eeprom_read(VSCP_EEPROM_END + REG_RELAY5_PROTECTION_TIME_MSB + i ) * 256 +
-                eeprom_read(VSCP_EEPROM_END + REG_RELAY5_PROTECTION_TIME_LSB + i );
+                eeprom_read(VSCP_EEPROM_END + REG_RELAY0_PROTECTION_TIME_MSB + 2*i ) * 256 +
+                eeprom_read(VSCP_EEPROM_END + REG_RELAY0_PROTECTION_TIME_LSB + 2*i );
         }
 
     }
@@ -608,9 +608,9 @@ void init_app_eeprom(void)
 
     // * * * Decision Matrix * * *
     // All elements disabled.
-    for ( i = 0; i < DESCION_MATRIX_ROWS; i++ ) {
+    for ( i = 0; i < DECISION_MATRIX_ROWS; i++ ) {
         for ( j = 0; j < 8; j++ ) {
-            eeprom_write( VSCP_EEPROM_END + REG_DESCION_MATRIX + i * 8 + j, 0 );
+            eeprom_write( VSCP_EEPROM_END + REG_DECISION_MATRIX + i * 8 + j, 0 );
         }
     }
 
@@ -662,8 +662,8 @@ void doApplicationOneSecondWork(void)
         else {
             // Reload protection timer
             relay_protection_timer[ i ] =
-                    eeprom_read(VSCP_EEPROM_END + REG_RELAY0_PROTECTION_TIME_MSB + i ) * 256 +
-                    eeprom_read(VSCP_EEPROM_END + REG_RELAY0_PROTECTION_TIME_LSB + i );
+                    eeprom_read(VSCP_EEPROM_END + REG_RELAY0_PROTECTION_TIME_MSB + 2*i ) * 256 +
+                    eeprom_read(VSCP_EEPROM_END + REG_RELAY0_PROTECTION_TIME_LSB + 2*i );
         }
 
         // * * * Pulsed relays * * *
@@ -794,7 +794,7 @@ void doApplicationOneSecondWork(void)
             } // Something to count down
             else {
                 // Reload the pulse timer
-                relay_pulse_timer[ 0 ] =
+                relay_pulse_timer[ i ] =
                                     eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PULSE_TIME_MSB + 2*i ) * 256 +
                                     eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PULSE_TIME_LSB + 2*i );
             }
@@ -990,7 +990,7 @@ uint8_t vscp_readAppReg(uint8_t reg)
     
     // Read all other registers including DM
     else if ( ( reg >= REG_RELAY0_CONTROL ) &&
-        (reg < (REG_DESCION_MATRIX + DESCION_MATRIX_ROWS * 8 ) ) ) {
+        (reg < (REG_DECISION_MATRIX + DECISION_MATRIX_ROWS * 8 ) ) ) {
         rv = eeprom_read( VSCP_EEPROM_END + reg );
     }
 
@@ -1258,8 +1258,8 @@ uint8_t vscp_writeAppReg( uint8_t reg, uint8_t val )
 
                     relay_pulse_flags |= 0x02; // Enable pulse output
                     relay_pulse_timer[ 1 ] =
-                                    eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PULSE_TIME_MSB) * 256 +
-                                    eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PULSE_TIME_LSB);
+                                    eeprom_read( VSCP_EEPROM_END + REG_RELAY1_PULSE_TIME_MSB) * 256 +
+                                    eeprom_read( VSCP_EEPROM_END + REG_RELAY1_PULSE_TIME_LSB);
                 }
                 else {
                     relay_pulse_flags &= 0b11111101; // Disable pulse output
@@ -1269,8 +1269,8 @@ uint8_t vscp_writeAppReg( uint8_t reg, uint8_t val )
 
                 if ( val & RELAY_CONTROLBIT_PROTECTION ) {
                     relay_protection_timer[ 1 ] =
-                        eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PROTECTION_TIME_MSB ) * 256 +
-                        eeprom_read( VSCP_EEPROM_END + REG_RELAY0_PROTECTION_TIME_LSB );
+                        eeprom_read( VSCP_EEPROM_END + REG_RELAY1_PROTECTION_TIME_MSB ) * 256 +
+                        eeprom_read( VSCP_EEPROM_END + REG_RELAY1_PROTECTION_TIME_LSB );
                 }
                 break;
 
@@ -1553,8 +1553,8 @@ uint8_t vscp_writeAppReg( uint8_t reg, uint8_t val )
         rv = eeprom_read( VSCP_EEPROM_END + reg );
 
     }
-    else if ( (reg >= REG_DESCION_MATRIX) &&
-            (reg < (REG_DESCION_MATRIX + DESCION_MATRIX_ROWS * 8)) ) {
+    else if ( (reg >= REG_DECISION_MATRIX) &&
+            (reg < (REG_DECISION_MATRIX + DECISION_MATRIX_ROWS * 8)) ) {
         eeprom_write( VSCP_EEPROM_END + reg, val );
         calculateSetFilterMask();  // Calculate new hardware filter
         rv = eeprom_read( VSCP_EEPROM_END + reg );
@@ -1617,8 +1617,8 @@ void sendDMatrixInfo(void)
     vscp_omsg.vscp_class = VSCP_CLASS1_PROTOCOL;
     vscp_omsg.vscp_type = VSCP_TYPE_PROTOCOL_GET_MATRIX_INFO_RESPONSE;
 
-    vscp_omsg.data[ 0 ] = DESCION_MATRIX_ROWS;
-    vscp_omsg.data[ 1 ] = REG_DESCION_MATRIX;
+    vscp_omsg.data[ 0 ] = DECISION_MATRIX_ROWS;
+    vscp_omsg.data[ 1 ] = REG_DECISION_MATRIX;
 
     vscp_sendEvent(); // Send data
 }
@@ -1659,7 +1659,7 @@ void SendInformationEvent( unsigned char idx,
 ///////////////////////////////////////////////////////////////////////////////
 // Do decision Matrix handling
 // 
-// The routine expects vscp_imsg to contain a vaild incoming event
+// The routine expects vscp_imsg to contain a valid incoming event
 //
 
 void doDM(void)
@@ -1674,17 +1674,17 @@ void doDM(void)
     // Don't deal with the protocol functionality
     if ( VSCP_CLASS1_PROTOCOL == vscp_imsg.vscp_class ) return;
 
-    for (i = 0; i < DESCION_MATRIX_ROWS; i++) {
+    for (i = 0; i < DECISION_MATRIX_ROWS; i++) {
 
         // Get DM flags for this row
-        dmflags = eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + 1 + (8 * i) );
+        dmflags = eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + 1 + (8 * i) );
 
         // Is the DM row enabled?
         if ( dmflags & VSCP_DM_FLAG_ENABLED ) {
 
             // Should the originating id be checked and if so is it the same?
             if ( ( dmflags & VSCP_DM_FLAG_CHECK_OADDR ) &&
-                    ( vscp_imsg.oaddr != eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + (8 * i) ) ) ) {
+                    ( vscp_imsg.oaddr != eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + (8 * i) ) ) ) {
                 continue;
             }
 
@@ -1712,20 +1712,20 @@ void doDM(void)
             
             class_filter = ( dmflags & VSCP_DM_FLAG_CLASS_FILTER)*256 +
                     eeprom_read( VSCP_EEPROM_END +
-                    REG_DESCION_MATRIX +
+                    REG_DECISION_MATRIX +
                     (8 * i) +
                     VSCP_DM_POS_CLASSFILTER);
-            class_mask = ( dmflags & VSCP_DM_FLAG_CLASS_MASK)*256 +
+            class_mask = ( dmflags & VSCP_DM_FLAG_CLASS_MASK ) * 128 +  // Flag bit 1 -> class bit 8
                     eeprom_read( VSCP_EEPROM_END +
-                    REG_DESCION_MATRIX +
+                    REG_DECISION_MATRIX +
                     (8 * i) +
                     VSCP_DM_POS_CLASSMASK);
             type_filter = eeprom_read( VSCP_EEPROM_END +
-                    REG_DESCION_MATRIX +
+                    REG_DECISION_MATRIX +
                     (8 * i) +
                     VSCP_DM_POS_TYPEFILTER);
             type_mask = eeprom_read( VSCP_EEPROM_END +
-                    REG_DESCION_MATRIX +
+                    REG_DECISION_MATRIX +
                     (8 * i) +
                     VSCP_DM_POS_TYPEMASK);
 
@@ -1733,30 +1733,30 @@ void doDM(void)
                     !( ( type_filter ^ vscp_imsg.vscp_type ) & type_mask ) ) {
 
                 // OK Trigger this action
-                switch ( eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + (8 * i) + VSCP_DM_POS_ACTION ) ) {
+                switch ( eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + (8 * i) + VSCP_DM_POS_ACTION ) ) {
 
                     case ACTION_ON: // Enable relays in arg. bitarry
-                        doActionOn( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
+                        doActionOn( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
                         break;
 
                     case ACTION_OFF: // Disable relays in arg. bitarry
-                        doActionOff( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
+                        doActionOff( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
                         break;
 
                     case ACTION_PULSE: // Pulse relays in arg. bitarry, zone, subzone
-                        doActionPulse( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
+                        doActionPulse( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
                         break;
 
                     case ACTION_STATUS: // Send status for all relays
-                        doActionStatus( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
+                        doActionStatus( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
                         break;
 
                     case ACTION_DISABLE: // Disable realys in bitarray
-                        doActionDisable( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
+                        doActionDisable( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
                         break;
 
                     case ACTION_TOGGLE: // Toggle relay(s)
-                        doActionToggle( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DESCION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
+                        doActionToggle( dmflags, eeprom_read( VSCP_EEPROM_END + REG_DECISION_MATRIX + (8 * i) + VSCP_DM_POS_ACTIONPARAM ) );
                         break;
 
                 } // case
@@ -1787,16 +1787,18 @@ void doActionOn(unsigned char dmflags, unsigned char arg)
 
         // Check if zone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_ZONE ) {
-            if ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END +
-                                                        REG_RELAY0_ZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 2 ) ||
+                    ( ( 255 != vscp_imsg.data[ 1 ] ) &&
+                      ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_ZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
         
         // Check if subzone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_SUBZONE ) {
-            if ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END +
-                                                        REG_RELAY0_SUBZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 3 ) ||
+                    ( ( 255 != vscp_imsg.data[ 2 ] ) &&
+                      ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_SUBZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
@@ -1909,16 +1911,18 @@ void doActionOff( unsigned char dmflags, unsigned char arg )
 
         // Check if zone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_ZONE ) {
-            if ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_ZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 2 ) ||
+                    ( ( 255 != vscp_imsg.data[ 1 ] ) &&
+                      ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_ZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
         
         // Check if subzone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_SUBZONE ) {
-            if ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_SUBZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 3 ) ||
+                    ( ( 255 != vscp_imsg.data[ 2 ] ) &&
+                      ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_SUBZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
@@ -1989,16 +1993,18 @@ void doActionPulse(unsigned char dmflags, unsigned char arg)
 
         // Check if zone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_ZONE ) {
-            if ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_ZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 2 ) ||
+                    ( ( 255 != vscp_imsg.data[ 1 ] ) &&
+                      ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_ZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
         
         // Check if subzone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_SUBZONE ) {
-            if ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_SUBZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 3 ) ||
+                    ( ( 255 != vscp_imsg.data[ 2 ] ) &&
+                      ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_SUBZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
@@ -2088,16 +2094,18 @@ void doActionStatus(unsigned char dmflags, unsigned char arg)
 
         // Check if zone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_ZONE ) {
-            if ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_ZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 2 ) ||
+                    ( ( 255 != vscp_imsg.data[ 1 ] ) &&
+                      ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_ZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
         
         // Check if subzone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_SUBZONE ) {
-            if ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_SUBZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 3 ) ||
+                    ( ( 255 != vscp_imsg.data[ 2 ] ) &&
+                      ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_SUBZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
@@ -2181,16 +2189,18 @@ void doActionDisable(unsigned char dmflags, unsigned char arg)
 
         // Check if zone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_ZONE ) {
-            if ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_ZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 2 ) ||
+                    ( ( 255 != vscp_imsg.data[ 1 ] ) &&
+                      ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_ZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
         
         // Check if subzone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_SUBZONE ) {
-            if ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_SUBZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 3 ) ||
+                    ( ( 255 != vscp_imsg.data[ 2 ] ) &&
+                      ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_SUBZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
@@ -2219,16 +2229,18 @@ void doActionToggle( unsigned char dmflags, unsigned char arg )
 
         // Check if zone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_ZONE ) {
-            if ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_ZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 2 ) ||
+                    ( ( 255 != vscp_imsg.data[ 1 ] ) &&
+                      ( vscp_imsg.data[ 1 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_ZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
         
         // Check if subzone should match and if so check if it match
         if ( dmflags & VSCP_DM_FLAG_CHECK_SUBZONE ) {
-            if ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END +
-                    REG_RELAY0_SUBZONE + i*2 ) ) {
+            if ( ( ( vscp_imsg.flags & 0x0f ) < 3 ) ||
+                    ( ( 255 != vscp_imsg.data[ 2 ] ) &&
+                      ( vscp_imsg.data[ 2 ] != eeprom_read( VSCP_EEPROM_END + REG_RELAY0_SUBZONE + i*2 ) ) ) ) {
                 continue;
             }
         }
@@ -2712,7 +2724,10 @@ int8_t getCANFrame(uint32_t *pid, uint8_t *pdlc, uint8_t *pdata)
 void calculateSetFilterMask( void )
 {
     uint8_t i,j;
-    uint8_t lastOID;
+    uint8_t flags;
+    uint8_t lastOID = 0;
+    uint8_t currentOID;
+    BOOL haveLastOID = FALSE;
     uint32_t rowmask;
     uint32_t rowfilter;
 
@@ -2721,94 +2736,71 @@ void calculateSetFilterMask( void )
     uint32_t filter = 0x00000000;
 
     // Go through all DM rows
-    for ( i=0; i < DESCION_MATRIX_ROWS; i++ ) {
+    for ( i=0; i < DECISION_MATRIX_ROWS; i++ ) {
+
+        flags = eeprom_read( ( VSCP_EEPROM_END + REG_DECISION_MATRIX ) + 8*i + VSCP_DM_POS_FLAGS );
 
         // No need to check not active DM rows
-        if ( eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_ENABLED ) {
+        if ( !( flags & VSCP_DM_FLAG_ENABLED ) ) continue;
 
-            // build the mask
-            // ==============
-            // We receive
-            //  - all priorities
-            //  - hardcoded and not hardcoded
-            //  - from all nodes
+        // build the mask
+        // ==============
+        // We receive
+        //  - all priorities
+        //  - hardcoded and not hardcoded
+        //  - from all nodes
 
-            rowmask =
-                    // Bit 9 of class mask
-                    ( (uint32_t)( eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_CLASS_MASK ) << 23 ) |
-                    // Rest of class mask
-                    ( (uint32_t)eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_CLASSMASK ) << 16 ) |
-                    // Type mask
-                    ( (uint32_t)eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_TYPEMASK ) << 8 ) |
-                    // Hardcoded bit
-                    //( ( eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_HARDCODED ) << 20 ) |   
-					// OID  - handle later
-					0xff;
-                    
+        rowmask =
+                // Bit 9 of class mask
+                ( (uint32_t)( flags & VSCP_DM_FLAG_CLASS_MASK ) << 23 ) |
+                // Rest of class mask
+                ( (uint32_t)eeprom_read( ( VSCP_EEPROM_END + REG_DECISION_MATRIX ) + 8*i + VSCP_DM_POS_CLASSMASK ) << 16 ) |
+                // Type mask
+                ( (uint32_t)eeprom_read( ( VSCP_EEPROM_END + REG_DECISION_MATRIX ) + 8*i + VSCP_DM_POS_TYPEMASK ) << 8 ) |
+                // OID  - handle later
+                0xff;
 
-            // build the filter
-            // ================
+        // build the filter
+        // ================
 
-            rowfilter =
-                    // Bit 9 of class filter
-                    ( (uint32_t)( eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_CLASS_FILTER ) << 24 ) |
-                    // Rest of class filter
-                    ( (uint32_t)eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_CLASSFILTER ) << 16 ) |
-                    // Type filter
-                    ( (uint32_t)eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_TYPEFILTER ) << 8 ) |
-                    // OID Mask cleared if not same OID for all or one or more
-                    // rows don't have OID check flag set.
-                    eeprom_read( VSCP_EEPROM_END + 8*i );
+        rowfilter =
+                // Bit 9 of class filter
+                ( (uint32_t)( flags & VSCP_DM_FLAG_CLASS_FILTER ) << 24 ) |
+                // Rest of class filter
+                ( (uint32_t)eeprom_read( ( VSCP_EEPROM_END + REG_DECISION_MATRIX ) + 8*i + VSCP_DM_POS_CLASSFILTER ) << 16 ) |
+                // Type filter
+                ( (uint32_t)eeprom_read( ( VSCP_EEPROM_END + REG_DECISION_MATRIX ) + 8*i + VSCP_DM_POS_TYPEFILTER ) << 8 ) |
+                // OID
+                eeprom_read( ( VSCP_EEPROM_END + REG_DECISION_MATRIX ) + 8*i + VSCP_DM_POS_OADDR );
 
-            if ( 0 == i ) filter = rowfilter;   // Hack for first iteration loop
+        if ( !haveLastOID ) filter = rowfilter;   // First enabled row
 
-            // Form the mask - if one mask have a don't care (0)
-            // the final mask should also have a don't care on that position
-            mask &= rowmask;
+        // Form the mask - if one mask have a don't care (0)
+        // the final mask should also have a don't care on that position
+        mask &= rowmask;
 
-            // Check the calculated filter and the current
-            // filter to see if the bits are the same. If they
-            // are not then clear the mask at that position
-            for ( j=0; j<32; j++ ) {
-                // If two bits are different we clear the mask bit
-                if ( ( ( filter >> j ) & 1 ) != ( ( rowfilter >> j ) & 1 ) ) {
-                    mask &= ~(1<<j);
-                }
+        // If two bits are different we clear the mask bit
+        for ( j=0; j<32; j++ ) {
+            if ( ( ( filter >> j ) & 1 ) != ( ( rowfilter >> j ) & 1 ) ) {
+                mask &= ~( 1UL << j );
             }
-
-            // Form the filter
-            // if two bits are not the same they will be zero
-            // All zeros will be zero
-            // All ones will be one
-            filter &= rowfilter;
-
-            // Not check OID?
-            if ( !eeprom_read( VSCP_EEPROM_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_CHECK_OADDR ) {
-                // No should not be checked for this position
-                // This mean that we can't filter on a specific OID
-                // so mask must be a don't care
-                mask &= ~0xff;
-            }
-
-            if ( i ) {
-                // If the current OID is different than the previous
-                // we accept all
-                for (j = 0; j < 8; j++) {
-                    if ((lastOID >> i & 1)
-                            != (eeprom_read(VSCP_EEPROM_END + 8*i ) >> i & 1)) {
-                        mask &= (1 << i);
-                    }
-                }
-
-                lastOID = eeprom_read(VSCP_EEPROM_END + 8*i );
-
-            } 
-            else {
-                // First round we just store the OID
-                lastOID = eeprom_read(VSCP_EEPROM_END + 8*i );
-            }
-
         }
+
+        // Form the filter
+        filter &= rowfilter;
+
+        // OID not checked for this row: OID is a don't care
+        if ( !( flags & VSCP_DM_FLAG_CHECK_OADDR ) ) {
+            mask &= ~0xffUL;
+        }
+
+        // Rows with different OID: OID is a don't care
+        currentOID = eeprom_read( ( VSCP_EEPROM_END + REG_DECISION_MATRIX ) + 8*i + VSCP_DM_POS_OADDR );
+        if ( haveLastOID && ( lastOID != currentOID ) ) {
+            mask &= ~0xffUL;
+        }
+        lastOID = currentOID;
+        haveLastOID = TRUE;
     }
     
     // Must be in Config mode to change settings.
@@ -2822,5 +2814,4 @@ void calculateSetFilterMask( void )
 
     // Return to Normal mode to communicate.
     ECANSetOperationMode( ECAN_OP_MODE_NORMAL );
-  
 }

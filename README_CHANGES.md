@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Fixed firmware bugs: pulse/protection timers loaded from the wrong registers (relay 5 at start, relay 0 for relay 1, one register per relay instead of two), pulse timer reload for relay 0 only, class mask bit 8, per-relay zone checks ignored 255 and short events, decision-matrix CAN filter read from the wrong EEPROM and built wrongly.
+- Corrected spelling in documentation, MDF and comments, the CAN4VSCP bus name and mailto links.
 - Updated license to CERN (77ec0a4)
 - Formatted (7c5c630)
 - Fixed some missing links due to repositoruy name change (37c50b5)

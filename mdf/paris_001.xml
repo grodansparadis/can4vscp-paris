@@ -381,7 +381,7 @@
   			<bit pos="7" default="false" >
       	    <name lang="en">Enable relay</name>
       	    <description lang="en">
-      	    Set this bit to make the relay controlable.
+      	    Set this bit to make the relay controllable.
       	    </description> 
         	</bit>        	  	       	      	     	
 		</reg>
@@ -441,7 +441,7 @@
   			<bit pos="7" default="false" >
       	    <name lang="en">Enable relay</name>
       	    <description lang="en">
-      	    Set this bit to make the relay controlable.
+      	    Set this bit to make the relay controllable.
       	    </description> 
         	</bit>        	  	       	      	     	
 		</reg>
@@ -501,7 +501,7 @@
   			<bit pos="7" default="false" >
       	    <name lang="en">Enable relay</name>
       	    <description lang="en">
-      	    Set this bit to make the relay controlable.
+      	    Set this bit to make the relay controllable.
       	    </description> 
         	</bit>        	  	       	      	     	
 		</reg>
@@ -561,7 +561,7 @@
   			<bit pos="7" default="false" >
       	    <name lang="en">Enable relay</name>
       	    <description lang="en">
-      	    Set this bit to make the relay controlable.
+      	    Set this bit to make the relay controllable.
       	    </description> 
         	</bit>        	  	       	      	     	
 		</reg>
@@ -621,7 +621,7 @@
   			<bit pos="7" default="false" >
       	    <name lang="en">Enable relay</name>
       	    <description lang="en">
-      	    Set this bit to make the relay controlable.
+      	    Set this bit to make the relay controllable.
       	    </description> 
         	</bit>        	  	       	      	     	
 		</reg>
@@ -681,7 +681,7 @@
   			<bit pos="7" default="false" >
       	    <name lang="en">Enable relay</name>
       	    <description lang="en">
-      	    Set this bit to make the relay controlable.
+      	    Set this bit to make the relay controllable.
       	    </description> 
         	</bit>        	  	       	      	     	
 		</reg>
@@ -741,7 +741,7 @@
   			<bit pos="7" default="false" >
       	    <name lang="en">Enable relay</name>
       	    <description lang="en">
-      	    Set this bit to make the relay controlable.
+      	    Set this bit to make the relay controllable.
       	    </description> 
         	</bit>        	  	       	      	     	
 		</reg>
@@ -801,7 +801,7 @@
   			<bit pos="7" default="false" >
       	    <name lang="en">Enable relay</name>
       	    <description lang="en">
-      	    Set this bit to make the relay controlable.
+      	    Set this bit to make the relay controllable.
       	    </description> 
         	</bit>        	  	       	      	     	
 		</reg>
@@ -1224,14 +1224,14 @@
 			</bit>
 			<bit pos="7" default="false" >
 				<name lang="en">Enable</name>
-      	   <description lang="en">Enable (1) or disable (0)the decison matrix row.</description> 
+      	   <description lang="en">Enable (1) or disable (0)the decision matrix row.</description> 
 			</bit>												
 		</reg>		
 		
 		<reg page="0" offset="74" >
 			<name lang="en">Decision matrix row 1: Class mask (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class mask that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class mask that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class mask is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1240,7 +1240,7 @@
 		<reg page="0" offset="75" >
 			<name lang="en">Decision matrix row 1: Class filter (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class filter that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class filter that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class filter is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1326,14 +1326,14 @@
 			</bit>
 			<bit pos="7" default="false" >
 				<name lang="en">Enable</name>
-      	   <description lang="en">Enable (1) or disable (0)the decison matrix row.</description> 
+      	   <description lang="en">Enable (1) or disable (0)the decision matrix row.</description> 
 			</bit>												
 		</reg>		
 		
 		<reg page="0" offset="82" >
 			<name lang="en">Decision matrix row 2: Class mask (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class mask that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class mask that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class mask is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1342,7 +1342,7 @@
 		<reg page="0" offset="83" >
 			<name lang="en">Decision matrix row 2: Class filter (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class filter that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class filter that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class filter is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1428,14 +1428,14 @@
 			</bit>
 			<bit pos="7" default="false" >
 				<name lang="en">Enable</name>
-      	   <description lang="en">Enable (1) or disable (0)the decison matrix row.</description> 
+      	   <description lang="en">Enable (1) or disable (0)the decision matrix row.</description> 
 			</bit>												
 		</reg>		
 		
 		<reg page="0" offset="90" >
 			<name lang="en">Decision matrix row 3: Class mask (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class mask that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class mask that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class mask is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1444,7 +1444,7 @@
 		<reg page="0" offset="91" >
 			<name lang="en">Decision matrix row 3: Class filter (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class filter that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class filter that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class filter is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1530,14 +1530,14 @@
 			</bit>
 			<bit pos="7" default="false" >
 				<name lang="en">Enable</name>
-      	   <description lang="en">Enable (1) or disable (0)the decison matrix row.</description> 
+      	   <description lang="en">Enable (1) or disable (0)the decision matrix row.</description> 
 			</bit>												
 		</reg>		
 		
 		<reg page="0" offset="98" >
 			<name lang="en">Decision matrix row 4: Class mask (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class mask that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class mask that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class mask is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1546,7 +1546,7 @@
 		<reg page="0" offset="99" >
 			<name lang="en">Decision matrix row 4: Class filter (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class filter that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class filter that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class filter is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1632,14 +1632,14 @@
 			</bit>
 			<bit pos="7" default="false" >
 				<name lang="en">Enable</name>
-      	   <description lang="en">Enable (1) or disable (0)the decison matrix row.</description> 
+      	   <description lang="en">Enable (1) or disable (0)the decision matrix row.</description> 
 			</bit>												
 		</reg>		
 		
 		<reg page="0" offset="106" >
 			<name lang="en">Decision matrix row 5: Class mask (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class mask that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class mask that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class mask is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1648,7 +1648,7 @@
 		<reg page="0" offset="107" >
 			<name lang="en">Decision matrix row 5: Class filter (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class filter that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class filter that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class filter is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1734,14 +1734,14 @@
 			</bit>
 			<bit pos="7" default="false" >
 				<name lang="en">Enable</name>
-      	   <description lang="en">Enable (1) or disable (0)the decison matrix row.</description> 
+      	   <description lang="en">Enable (1) or disable (0)the decision matrix row.</description> 
 			</bit>												
 		</reg>		
 		
 		<reg page="0" offset="114" >
 			<name lang="en">Decision matrix row 6: Class mask (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class mask that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class mask that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class mask is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1750,7 +1750,7 @@
 		<reg page="0" offset="115" >
 			<name lang="en">Decision matrix row 6: Class filter (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class filter that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class filter that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class filter is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1836,14 +1836,14 @@
 			</bit>
 			<bit pos="7" default="false" >
 				<name lang="en">Enable</name>
-      	   <description lang="en">Enable (1) or disable (0)the decison matrix row.</description> 
+      	   <description lang="en">Enable (1) or disable (0)the decision matrix row.</description> 
 			</bit>												
 		</reg>		
 		
 		<reg page="0" offset="122" >
 			<name lang="en">Decision matrix row 7: Class mask (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class mask that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class mask that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class mask is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -1852,7 +1852,7 @@
 		<reg page="0" offset="123" >
 			<name lang="en">Decision matrix row 7: Class filter (low eight bits) </name>
 			<description lang="en">
-			The lowest eight bits of the class filter that defines the events that should trigger the action of thsi decision matrix row.\n
+			The lowest eight bits of the class filter that defines the events that should trigger the action of this decision matrix row.\n
 			Bit 8 of the class filter is stored in bit 1 of the flag byte. 			
 			</description>
 			<access>rw</access>
@@ -2074,62 +2074,62 @@
    	<bit pos="7">
    		<name lang="en">Protection timer relay 8</name>
       	<description lang="en">
-      	When the protection timer for the relay is tiggering a relay action this bit is set.
+      	When the protection timer for the relay is triggering a relay action this bit is set.
       	</description>
    	</bit>
    	
    	<bit pos="6">
    		<name lang="en">Protection timer relay 7</name>
       	<description lang="en">
-      	When the protection timer for the relay is tiggering a relay action this bit is set.
+      	When the protection timer for the relay is triggering a relay action this bit is set.
       	</description>
    	</bit>
    	
    	<bit pos="5">
    		<name lang="en">Protection timer relay 6</name>
       	<description lang="en">
-      	When the protection timer for the relay is tiggering a relay action this bit is set.
+      	When the protection timer for the relay is triggering a relay action this bit is set.
       	</description>
    	</bit>
    	
    	<bit pos="4">
    		<name lang="en">Protection timer relay 5</name>
       	<description lang="en">
-      	When the protection timer for the relay is tiggering a relay action this bit is set.
+      	When the protection timer for the relay is triggering a relay action this bit is set.
       	</description>
    	</bit>
    	
    	<bit pos="3">
    		<name lang="en">Protection timer relay 4</name>
       	<description lang="en">
-      	When the protection timer for the relay is tiggering a relay action this bit is set.
+      	When the protection timer for the relay is triggering a relay action this bit is set.
       	</description>
    	</bit>
    	
    	<bit pos="2">
    		<name lang="en">Protection timer relay 3</name>
       	<description lang="en">
-      	When the protection timer for the relay is tiggering a relay action this bit is set.
+      	When the protection timer for the relay is triggering a relay action this bit is set.
       	</description>
    	</bit>
    	
    	<bit pos="1">
    		<name lang="en">Protection timer relay 2</name>
       	<description lang="en">
-      	When the protection timer for the relay is tiggering a relay action this bit is set.
+      	When the protection timer for the relay is triggering a relay action this bit is set.
       	</description>
    	</bit>
    	
     	<bit pos="0">
    		<name lang="en">Protection timer relay 1</name>
       	<description lang="en">
-      	When the protection timer for the relay is tiggering a relay action this bit is set.
+      	When the protection timer for the relay is triggering a relay action this bit is set.
       	</description>
    	</bit>  	   	   	   	   	   	
 	</alarm>
 	
 	
-	<!-- Decison matrix -->
+	<!-- Decision matrix -->
 	<dmatrix>
   
 		<level>1</level>					
