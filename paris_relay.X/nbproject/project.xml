@@ -14,8 +14,7 @@
             <make-dep-projects/>
             <sourceRootList>
                 <sourceRootElem>../</sourceRootElem>
-                <sourceRootElem>../../vscp-firmware/common</sourceRootElem>
-                <sourceRootElem>../../vscp-firmware/pic/common</sourceRootElem>
+                <sourceRootElem>../../vscp-firmware/src</sourceRootElem>
             </sourceRootList>
             <confList>
                 <confElem>

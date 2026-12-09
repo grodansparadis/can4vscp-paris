@@ -41,28 +41,9 @@
 
 #include   "ECAN.def"
 
-#if defined(HI_TECH_C)
-    #define HITECH_C18
-#else
-    #define MCHP_C18
-#endif
-
-#if defined(MCHP_C18) && defined(HITECH_C18)
-#error "Invalid Compiler selection."
-#endif
-
-#if !defined(MCHP_C18) && !defined(HITECH_C18)
-#error "Compiler not supported."
-#endif
-
-#if defined(MCHP_C18)
-    #include <p18cxxx.h>    // p18cxxx.h must have current processor
-                            // defined.
-#endif
-
-#if defined(HITECH_C18)
-    #include <pic18.h>
-#endif
+// XC8 (v2 and later). MCHP_C18 selects the register names used below.
+#define MCHP_C18
+#include "xc8-compat.h"     // <xc.h> and BOOL (was p18cxxx.h / pic18.h)
 
 
 
@@ -1010,8 +991,8 @@ void ECANSetOperationMode(ECAN_OP_MODE mode);
  *
  ********************************************************************/
 #define ECANSetRxBnRxMode(buffer, mode)      \
-        ##buffer##CON_RXM1 = mode >> 1; \
-        ##buffer##CON_RXM0 = mode;
+        buffer##CON_RXM1 = mode >> 1; \
+        buffer##CON_RXM0 = mode;
 
     #define ECAN_RECEIVE_ALL_VALID  0
     #define ECAN_RECEIVE_STANDARD   1
@@ -1061,7 +1042,7 @@ void ECANSetOperationMode(ECAN_OP_MODE mode);
  ********************************************************************/
 #if ( (ECAN_LIB_MODE_VAL == ECAN_LIB_MODE_RUN_TIME) || \
       (ECAN_FUNC_MODE_VAL != ECAN_MODE_0) )
-    #define ECANSetBnRxMode(buffer, mode)      ##buffer##CON_RXM1 = mode
+    #define ECANSetBnRxMode(buffer, mode)      buffer##CON_RXM1 = mode
 
 #endif
 
@@ -1353,11 +1334,20 @@ void _CANIDToRegs(BYTE* ptr,
     #define CIOCON_ENDRHI           CIOCONbits.ENDRHI
     #define CIOCON_CANCAP           CIOCONbits.CANCAP
 
+    // The K80 parts have the CAN interrupt flags in PIR5, the 2580 in PIR3
+    #if defined(_18F2580)
     #define PIR3_RXBnIF             PIR3bits.RXB1IF
     #define PIR3_RXB0IF             PIR3bits.RXB0IF
     #define PIR3_RXB1IF             PIR3bits.RXB1IF
 
     #define PIR3_IRXIF              PIR3bits.IRXIF
+    #else
+    #define PIR3_RXBnIF             PIR5bits.RXB1IF
+    #define PIR3_RXB0IF             PIR5bits.RXB0IF
+    #define PIR3_RXB1IF             PIR5bits.RXB1IF
+
+    #define PIR3_IRXIF              PIR5bits.IRXIF
+    #endif
 
     #define CANCON_ABAT             CANCONbits.ABAT
     #define RXB0CON_RXFUL           RXB0CONbits.RXFUL

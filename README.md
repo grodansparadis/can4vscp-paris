@@ -37,6 +37,15 @@ All VSCP modules contains information of there own setup, manual, hardware versi
 
  The firmware is developed in [MPLAB X IDE](https://www.microchip.com/mplab/mplab-x-ide) using the [XC8 compiler](https://www.microchip.com/mplab/compilers).
 
+ It builds with XC8 v4.00 and the PIC18Fxxxx_DFP (PIC18F2580) and PIC18F-K_DFP (PIC18F26K80) device pack. The [vscp-firmware](https://github.com/grodansparadis/vscp-firmware) repository must be checked out next to this one, as `../vscp-firmware`. Configurations with "reloc" in the name are release builds that start at 0x800, behind the bootloader:
+
+  * `Debug_2580`
+  * `Relocated_2580`
+  * `Relocated_26K80`
+  * `Debug_26K80`
+
+ To build from the command line, in `paris_relay.X`: `make CONF=Relocated_26K80 build`. The hex file is put in `dist/Relocated_26K80/production`.
+
   * Binary release files is available [here](https://github.com/grodansparadis/can4vscp-paris/releases)
 
 ### MDF - Module Description File(s)
