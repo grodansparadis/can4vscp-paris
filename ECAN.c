@@ -38,7 +38,7 @@
 #include "vscp-compiler.h"
 #include "vscp-projdefs.h"
 
-#include <p18cxxx.h>
+#include <xc.h>
 #include "ECAN.h"
 
 void _CANIDToRegs(BYTE* ptr,
@@ -56,16 +56,16 @@ void _RegsToCANID(BYTE* ptr,
 BYTE_VAL _ECANRxFilterHitInfo;
 
 #define _SetStdRXFnValue(f, val)                                \
-    ##f##SIDH = (long)ECAN_##f##_VAL >> 3L;                     \
-    ##f##SIDL = (long)ECAN_##f##_VAL >> 5L
+    f##SIDH = (long)ECAN_##f##_VAL >> 3L;                     \
+    f##SIDL = (long)ECAN_##f##_VAL >> 5L
 
 #define _SetXtdRXFnValue(f, val)                                \
-    ##f##SIDH = (long)ECAN_##f##_VAL >> 21L;                    \
-    ##f##SIDL = (((long)ECAN_##f##_VAL >> 13L) & 0xe0) |        \
+    f##SIDH = (long)ECAN_##f##_VAL >> 21L;                    \
+    f##SIDL = (((long)ECAN_##f##_VAL >> 13L) & 0xe0) |        \
                     ((long)(ECAN_##f##_VAL) & 0x03L)   |        \
                     0x08;                                       \
-    ##f##EIDH = (long)ECAN_##f##_VAL >> 8L;                     \
-    ##f##EIDL = ECAN_##f##_VAL;
+    f##EIDH = (long)ECAN_##f##_VAL >> 8L;                     \
+    f##EIDL = ECAN_##f##_VAL;
 
 
 #define _SetStdRXMnValue(m, val)                                \
