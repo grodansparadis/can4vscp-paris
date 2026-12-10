@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Documentation: replaced dead links and restored missing pictures
+
 ## v1.2.0 - 2026-12-09
 
 - Build with XC8 v4.00 (was XC8 1.21). The peripheral library (plib) is not part of newer XC8 versions: the Timer0, data EEPROM and other functions the firmware used are now in xc8-compat.c. They do what the plib functions did, with the same constants
