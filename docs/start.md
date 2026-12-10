@@ -9,7 +9,7 @@ AB](http://www.grodansparadis.com),
 ![Paris](/paris10.png)
 
 This documentation is for the [Paris
-module](http://www.grodansparadis.com/accra/accra.html).
+module](https://github.com/grodansparadis/can4vscp-paris).
 
   - [Introduction](Introduction)
   - [Getting Started](Getting%20Started)

@@ -2,7 +2,7 @@
 
 ## Most current information
 
-You can find the most current information about the Paris module [here](https://www.grodansparadis.com/paris/paris.html). On the site you can also find links to the latest firmware, drivers and schematics etc for its use.
+You can find the most current information about the Paris module [here](https://github.com/grodansparadis/can4vscp-paris). On the site you can also find links to the latest firmware, drivers and schematics etc for its use.
 
 ## Installing the module
 
@@ -29,7 +29,7 @@ Schematics: Rev B
 
 ## Components
 
-![](./images/3_home_akhe_vscp_hardware_can4vscp-paris_relaydriver_manual_images_board.jpg)
+![](./images/3_home_akhe_vscp_hardware_can4vscp_paris_relaydriver_manual_images_board.jpg)
 
 The **power LED** (red) will light when the board is powered.
 
@@ -44,7 +44,7 @@ The Termination jumper activates a 120 ohm termination resistor between CANH and
 
 The firmware of a circuit equipped with a Microchip microprocessor usually can be programmed in circuit. That is when it is mounted on a printed circuit board. This is also true for the Paris relay module which have the programming connector on-board (J3). The **programming
 connector** is used to reprogram the module. This is more convenient to do using the bootloader software but in debugging or if the bootloader has gotten corrupt connecting a standard Microchip PIC programmer to this connector is the only way to reprogram the module. If you have a programmer for Microchip processors (Real ICE, ICD-2, ICD-3, PICKIT-2, PICKIT3 or other) you can program your own firmware or the latest official firmware into the module using MPLABX or similar tools. You can always find a link to the latest firmware on the [Paris relay module
-home page](http://www.grodansparadis.com/paris/paris.html).
+home page](https://github.com/grodansparadis/can4vscp-paris).
 
 **JP1 connector** This connector can be **dangerous** (the module can be damaged) so before you put it in make sure that you know what you do. It connects the module VCC to the relay driver voltage. So if it is shorted you must make sure that there is no other voltage applied to the relay voltage input.If it is the board will probably burn. It is however very convenient if you want to drive something with VCC (= +5V).
 
@@ -62,7 +62,7 @@ controlled with +5V just install jumper JP1 and connect +5V to the relays. Norma
 
 The power used to power the Paris module is a perfect candidate for the relay voltage. It is available on the terminal block position 10/11.
 
-![](./images/8_home_akhe_vscp_hardware_can4vscp-paris_relaydriver_manual_images_connector.jpg)
+![](./images/8_home_akhe_vscp_hardware_can4vscp_paris_relaydriver_manual_images_connector.jpg)
 
 | Pin | Description |
 | --- | ----------- |
@@ -85,7 +85,7 @@ The power used to power the Paris module is a perfect candidate for the relay vo
 
 ### Connecting relays
 
-![](./images/9_home_akhe_vscp_hardware_can4vscp-paris_relaydriver_manual_images_relay.jpg)
+![](./images/9_home_akhe_vscp_hardware_can4vscp_paris_relaydriver_manual_images_relay.jpg)
 
 ### RJ-XX pin-out
 
@@ -105,7 +105,7 @@ Recommended connector is RJ-34/RJ-12 or RJ-11 with pin out as in this table.
 |  7 6    | GND       |        | RJ-12 | RJ-45 | Brown/White |
 |  8      | GND       |        |       | RJ-45 | Brown |
 
-![RJ-11/12/45 pin-out](./images7rj45.jpg)
+![RJ-11/12/45 pin-out](./images/rj45.jpg)
 
 Always use a pair of twisted wires for CANH/CANL for best noise immunity. If the EIA/TIA 56B standard is used this condition will be satisfied. This is good as most Ethernet networks already is wired this way.
 
@@ -113,7 +113,7 @@ Always use a pair of twisted wires for CANH/CANL for best noise immunity. If the
 
 The inter module connector can be used to connect modules that are physically close to each other together in an easy way. Remember that the minimum length of a connection cable is 30 cm.
 
-The **daisy chain connector** is an alternative to the RJ-45 connector and can be a very convenient way to connect boards together that are mounter close to each other, in the same cabinet for example. Our [power injector board](http://www.grodansparadis.com/pwrinjectcan/pwrinjectcan.html) is a perfect companion for this use.
+The **daisy chain connector** is an alternative to the RJ-45 connector and can be a very convenient way to connect boards together that are mounter close to each other, in the same cabinet for example. Our [power injector board](https://grodansparadis.github.io/can4vscp-power-injector/) is a perfect companion for this use.
 
 | Pin | Description |
 | :---: | ----------- |
@@ -146,7 +146,7 @@ The LED is used to indicate the status of the module. It will light steady when 
 | LED | Description |
 | :---: | ----------- |
 | Steady | No error. Firmware running. |
-| Blinking | Module is going through the [nickname discovery process](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_level_i_specifics?id=address-or-nickname-assignment-for-level-i-nodes). |
+| Blinking | Module is going through the [nickname discovery process](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_level_i_specifics?id=address-or-nickname-assignment). |
 
 ### CAN
 
