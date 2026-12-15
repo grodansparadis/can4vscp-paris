@@ -137,3 +137,5 @@ paris_relay.X/build/Debug_2580/
 paris_relay.X/build/Relocated_26K80/
 paris_relay.X/dist/
 
+# PDF manual made locally (docs tools/make-pdf.mjs)
+/docs/can4vscp-paris.pdf

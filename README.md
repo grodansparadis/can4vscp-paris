@@ -76,3 +76,10 @@ You can buy a ready made module from [Grodans Paradis](http://www.grodansparadis
   * The manufacturer id is also defined in the beginning of the vscp.c file. You can use this id in any way you like.
 
 In addition to this you may use different pins for the INIT button (RC0 today) and the status LED (RC1) today. Changes affect the main interrupt vector.
+
+## Manual as PDF
+
+The whole manual is available as a PDF:
+[can4vscp-paris.pdf](https://github.com/grodansparadis/can4vscp-paris/releases/download/docs-latest/can4vscp-paris.pdf) (latest, made from the docs on master).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).
